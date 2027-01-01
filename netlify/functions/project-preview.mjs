@@ -17,15 +17,28 @@ export default async function preview(request, context) {
   }
   const url = projects.get(context.params.project);
   if (!url) return new Response('Project not found', { status: 404 });
+  const requestUrl = new URL(request.url);
+  if (requestUrl.search) {
+    return new Response(null, {
+      status: 308,
+      headers: { Location: requestUrl.pathname },
+    });
+  }
 
   let browser;
+  let renderDeadline;
   try {
     browser = await puppeteer.launch({
       args: process.env.CHROME_EXECUTABLE_PATH ? [] : chromium.args,
       executablePath:
         process.env.CHROME_EXECUTABLE_PATH || (await chromium.executablePath()),
       headless: true,
+      timeout: 10000,
+      protocolTimeout: 15000,
     });
+    renderDeadline = setTimeout(() => {
+      void browser.close().catch(console.error);
+    }, 20000);
     const page = await browser.newPage();
     await page.setViewport(
       context.params.project === 'copy-paste-editor.webp'
@@ -39,12 +52,18 @@ export default async function preview(request, context) {
     if (!response?.ok()) throw new Error('Project website is unavailable');
     await page.evaluate(async () => {
       await document.fonts.ready;
-      for (let y = 0; y < document.documentElement.scrollHeight; y += 800) {
+      const height = Math.min(document.documentElement.scrollHeight, 20000);
+      for (let y = 0; y < height; y += 800) {
         window.scrollTo(0, y);
         await new Promise((resolve) => setTimeout(resolve, 100));
       }
       window.scrollTo(0, 0);
     });
+    if (
+      await page.evaluate(() => document.documentElement.scrollHeight > 20000)
+    ) {
+      throw new Error('Project page exceeds the preview height limit');
+    }
     const image = await page.screenshot({
       type: 'webp',
       quality: 85,
@@ -54,7 +73,7 @@ export default async function preview(request, context) {
       headers: {
         'Content-Type': 'image/webp',
         'Cache-Control': 'public, max-age=300',
-        'Netlify-CDN-Cache-Control': 'public, s-maxage=300',
+        'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=300',
       },
     });
   } catch (error) {
@@ -64,8 +83,12 @@ export default async function preview(request, context) {
       headers: { 'Cache-Control': 'no-store' },
     });
   } finally {
-    await browser?.close();
+    clearTimeout(renderDeadline);
+    await browser?.close().catch(console.error);
   }
 }
 
-export const config = { path: '/api/project-preview/:project' };
+export const config = {
+  path: '/api/project-preview/:project',
+  rateLimit: { windowLimit: 32, windowSize: 60, aggregateBy: ['ip', 'domain'] },
+};
