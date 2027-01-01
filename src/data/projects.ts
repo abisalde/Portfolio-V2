@@ -45,7 +45,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
       'Strapi',
     ],
     links: [
-      { label: 'Staging', href: 'https://staging.garama.app' },
+      { label: 'Live', href: 'https://garama.app/' },
       {
         label: 'TestFlight beta',
         href: 'https://testflight.apple.com/join/UTMsaqPB',
