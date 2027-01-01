@@ -27,7 +27,11 @@ export default async function preview(request, context) {
       headless: true,
     });
     const page = await browser.newPage();
-    await page.setViewport({ width: 1600, height: 1000 });
+    await page.setViewport(
+      context.params.project === 'copy-paste-editor.webp'
+        ? { width: 960, height: 720 }
+        : { width: 1600, height: 1000 },
+    );
     const response = await page.goto(url, {
       waitUntil: 'networkidle2',
       timeout: 20000,
