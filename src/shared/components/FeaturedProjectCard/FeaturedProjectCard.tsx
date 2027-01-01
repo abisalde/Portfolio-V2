@@ -32,18 +32,20 @@ export function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
           </li>
         ))}
       </ul>
-      <ul className='mt-3 flex flex-wrap gap-x-6'>
-        {project.links.map((link) => (
-          <li key={link.href}>
-            <ExternalLink
-              href={link.href}
-              className='inline-flex min-h-11 items-center font-semibold underline decoration-line underline-offset-4 hover:decoration-ink'
-            >
-              {link.label} ↗<span className='sr-only'>, {project.title}</span>
-            </ExternalLink>
-          </li>
-        ))}
-      </ul>
+      {project.links.length > 0 && (
+        <ul className='mt-3 flex flex-wrap gap-x-6'>
+          {project.links.map((link) => (
+            <li key={link.href}>
+              <ExternalLink
+                href={link.href}
+                className='inline-flex min-h-11 items-center font-semibold underline decoration-line underline-offset-4 hover:decoration-ink'
+              >
+                {link.label} ↗<span className='sr-only'>, {project.title}</span>
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+      )}
     </article>
   );
 }

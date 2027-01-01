@@ -45,7 +45,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
       'Strapi',
     ],
     links: [
-      { label: 'Staging', href: 'https://staging.garama.app' },
+      { label: 'Live', href: 'https://garama.app/' },
       {
         label: 'TestFlight beta',
         href: 'https://testflight.apple.com/join/UTMsaqPB',
@@ -59,6 +59,30 @@ export const featuredProjects: readonly FeaturedProject[] = [
         { name: 'services', detail: 'gRPC · auth, workout, progress, billing' },
         { name: 'data', detail: 'PostgreSQL · Ent · Atlas' },
         { name: 'content', detail: 'Strapi 5 · Cloudflare R2' },
+      ],
+    },
+  },
+  {
+    id: 'content-desk',
+    wide: true,
+    title: 'Content Desk',
+    category: 'Web · MCP · Publishing',
+    headline: 'From product stories to approved posts.',
+    summary:
+      'A private publishing workspace that turns product notes into social drafts and branded cards. A review dashboard lets me approve each post before it goes out to LinkedIn, Instagram or X.',
+    tags: ['TypeScript', 'React', 'MCP', 'Netlify', 'PostgreSQL'],
+    links: [],
+    visual: {
+      kind: 'layers',
+      layers: [
+        { name: 'drafting', detail: 'MCP · product context · draft tools' },
+        { name: 'media', detail: 'Brand templates · image cards' },
+        { name: 'review', detail: 'React · post previews and approval' },
+        {
+          name: 'publishing',
+          detail: 'Scheduled Netlify functions · social APIs',
+        },
+        { name: 'storage', detail: 'PostgreSQL · Netlify Blobs' },
       ],
     },
   },
