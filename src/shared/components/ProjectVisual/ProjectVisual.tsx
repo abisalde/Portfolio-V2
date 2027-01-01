@@ -1,6 +1,100 @@
+import { useState } from 'react';
+
 import type { FeaturedProject } from '@/data/projects';
 
+import { BrandMark } from '../BrandMark';
 import { ExternalLink } from '../ExternalLink';
+
+function PreviewImage({
+  visual,
+  wide,
+}: {
+  visual: Extract<FeaturedProject['visual'], { kind: 'screenshot' }>;
+  wide?: boolean;
+}) {
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'failed'>(
+    'loading',
+  );
+
+  return (
+    <div className='relative' aria-busy={status === 'loading'}>
+      <img
+        src={visual.src}
+        alt={visual.alt}
+        width={visual.width}
+        height={visual.height}
+        loading='lazy'
+        decoding='async'
+        onLoad={async (event) => {
+          try {
+            await event.currentTarget.decode();
+            setStatus('loaded');
+          } catch {
+            setStatus('failed');
+          }
+        }}
+        onError={() => setStatus('failed')}
+        className={[
+          wide
+            ? 'block h-auto w-full'
+            : 'block aspect-4/3 w-full object-contain',
+          'transition-opacity duration-300 motion-reduce:transition-none',
+          status === 'loaded' ? 'opacity-100' : 'opacity-0',
+        ].join(' ')}
+      />
+      {status === 'loading' && (
+        <div
+          role='status'
+          className='absolute inset-0 flex flex-col items-center justify-center gap-4 bg-paper'
+        >
+          <div
+            aria-hidden='true'
+            className='relative flex size-20 items-center justify-center'
+          >
+            <svg
+              viewBox='0 0 80 80'
+              className='absolute inset-0 size-20 text-teal motion-safe:animate-[spin_6s_linear_infinite]'
+            >
+              <circle
+                cx='40'
+                cy='40'
+                r='27'
+                fill='none'
+                stroke='currentColor'
+                strokeWidth='8'
+              />
+              {Array.from({ length: 12 }, (_, index) => (
+                <rect
+                  key={index}
+                  x='36'
+                  y='3'
+                  width='8'
+                  height='13'
+                  rx='2'
+                  fill='currentColor'
+                  transform={`rotate(${index * 30} 40 40)`}
+                />
+              ))}
+            </svg>
+            <BrandMark />
+          </div>
+          <span className='font-mono text-xs tracking-widest text-muted'>
+            abisalde
+          </span>
+          <span className='sr-only'>Loading preview</span>
+        </div>
+      )}
+      {status === 'failed' && (
+        <div
+          role='status'
+          className='absolute inset-0 flex items-center justify-center bg-paper p-4 text-center text-sm text-muted'
+        >
+          Preview unavailable. Open website ↗
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function ProjectVisual({ project }: { project: FeaturedProject }) {
   const { visual } = project;
@@ -19,19 +113,7 @@ export function ProjectVisual({ project }: { project: FeaturedProject }) {
           <span>{new URL(visual.href).hostname}</span>
           <span>↗</span>
         </div>
-        <img
-          src={visual.src}
-          alt={visual.alt}
-          width={visual.width}
-          height={visual.height}
-          loading='lazy'
-          decoding='async'
-          className={
-            project.wide
-              ? 'block h-auto w-full'
-              : 'block aspect-4/3 w-full object-contain'
-          }
-        />
+        <PreviewImage key={visual.src} visual={visual} wide={project.wide} />
       </ExternalLink>
     );
   }
