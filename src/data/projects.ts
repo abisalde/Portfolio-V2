@@ -6,7 +6,7 @@ type ScreenshotVisual = {
   alt: string;
   width: number;
   height: number;
-  address: string;
+  href: string;
 };
 
 type LayersVisual = {
@@ -25,6 +25,11 @@ export type FeaturedProject = {
   wide?: boolean;
   visual: ScreenshotVisual | LayersVisual;
 };
+
+const contentDeskUrl = 'https://mcp.abisalde.dev/';
+const githubProfileUrl = 'https://githubgraphql.abisalde.dev/';
+const myReadsUrl = 'https://myreads.abisalde.dev/';
+const copyPasteEditorUrl = 'https://copy-paste-draftjs.vercel.app/';
 
 export const featuredProjects: readonly FeaturedProject[] = [
   {
@@ -71,19 +76,14 @@ export const featuredProjects: readonly FeaturedProject[] = [
     summary:
       'A private publishing workspace that turns product notes into social drafts and branded cards. A review dashboard lets me approve each post before it goes out to LinkedIn, Instagram or X.',
     tags: ['TypeScript', 'React', 'MCP', 'Netlify', 'PostgreSQL'],
-    links: [],
+    links: [{ label: 'Live', href: contentDeskUrl }],
     visual: {
-      kind: 'layers',
-      layers: [
-        { name: 'drafting', detail: 'MCP · product context · draft tools' },
-        { name: 'media', detail: 'Brand templates · image cards' },
-        { name: 'review', detail: 'React · post previews and approval' },
-        {
-          name: 'publishing',
-          detail: 'Scheduled Netlify functions · social APIs',
-        },
-        { name: 'storage', detail: 'PostgreSQL · Netlify Blobs' },
-      ],
+      kind: 'screenshot',
+      src: '/api/project-preview/content-desk.webp',
+      alt: 'Content Desk public homepage',
+      width: 1600,
+      height: 1000,
+      href: contentDeskUrl,
     },
   },
   {
@@ -96,7 +96,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
       'A profile preview that brings repositories and contributions together through the GitHub GraphQL API.',
     tags: ['React', 'Gatsby', 'GraphQL'],
     links: [
-      { label: 'Live', href: 'https://githubgraphql.abisalde.dev/' },
+      { label: 'Live', href: githubProfileUrl },
       {
         label: 'Code',
         href: 'https://github.com/abisalde/afrihealth-github-challenge',
@@ -104,11 +104,11 @@ export const featuredProjects: readonly FeaturedProject[] = [
     ],
     visual: {
       kind: 'screenshot',
-      src: '/image/github-profile.webp',
-      alt: 'GitHub Profile Preview showing repositories and a contribution calendar',
+      src: '/api/project-preview/github-profile.webp',
+      alt: 'GitHub Profile Preview showing pinned repositories',
       width: 1600,
-      height: 800,
-      address: 'githubgraphql.abisalde.dev',
+      height: 1173,
+      href: githubProfileUrl,
     },
   },
   {
@@ -120,16 +120,16 @@ export const featuredProjects: readonly FeaturedProject[] = [
       'Find books and keep track of what you are reading, what is next, and what you have finished.',
     tags: ['React', 'React Router'],
     links: [
-      { label: 'Live', href: 'https://myreads.abisalde.dev/' },
+      { label: 'Live', href: myReadsUrl },
       { label: 'Code', href: 'https://github.com/abisalde/reactnd-myreads' },
     ],
     visual: {
       kind: 'screenshot',
-      src: '/image/my-reads.webp',
-      alt: 'My Reads bookshelf with currently reading, want to read and read shelves',
+      src: '/api/project-preview/my-reads.webp',
+      alt: 'My Reads bookshelf showing the Currently Reading and Want to Read shelves',
       width: 1600,
-      height: 793,
-      address: 'myreads.abisalde.dev',
+      height: 1200,
+      href: myReadsUrl,
     },
   },
   {
@@ -141,16 +141,16 @@ export const featuredProjects: readonly FeaturedProject[] = [
       'A rich-text editor built on Draft.js that takes pasted text and images.',
     tags: ['Next.js', 'Draft.js', 'Tailwind CSS'],
     links: [
-      { label: 'Live', href: 'https://copy-paste-draftjs.vercel.app/' },
+      { label: 'Live', href: copyPasteEditorUrl },
       { label: 'Code', href: 'https://github.com/abisalde/mateo-challenge' },
     ],
     visual: {
       kind: 'screenshot',
-      src: '/image/copy-paste-editor.webp',
+      src: '/api/project-preview/copy-paste-editor.webp',
       alt: 'Copy and Paste Editor with formatted text and a pasted image',
-      width: 1222,
-      height: 611,
-      address: 'copy-paste-draftjs.vercel.app',
+      width: 960,
+      height: 720,
+      href: copyPasteEditorUrl,
     },
   },
 ];
