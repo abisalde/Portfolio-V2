@@ -1,17 +1,22 @@
 import type { FeaturedProject } from '@/data/projects';
 
+import { ExternalLink } from '../ExternalLink';
+
 export function ProjectVisual({ project }: { project: FeaturedProject }) {
   const { visual } = project;
 
   if (visual.kind === 'screenshot') {
     return (
-      <figure className='overflow-hidden rounded-sm border border-line bg-surface'>
+      <ExternalLink
+        href={visual.href}
+        className='block overflow-hidden rounded-sm border border-line bg-surface hover:border-teal'
+      >
         <div
           aria-hidden='true'
           className='flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[11px] text-muted'
         >
           <span className='tracking-[3px]'>●●●</span>
-          <span>{visual.address}</span>
+          <span>{new URL(visual.href).hostname}</span>
           <span>↗</span>
         </div>
         <img
@@ -21,9 +26,13 @@ export function ProjectVisual({ project }: { project: FeaturedProject }) {
           height={visual.height}
           loading='lazy'
           decoding='async'
-          className='block aspect-2/1 w-full object-cover object-left-top'
+          className={
+            project.wide
+              ? 'block h-auto w-full'
+              : 'block aspect-4/3 w-full object-contain'
+          }
         />
-      </figure>
+      </ExternalLink>
     );
   }
 
