@@ -79,7 +79,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     links: [{ label: 'Live', href: contentDeskUrl }],
     visual: {
       kind: 'screenshot',
-      src: '/image/content-desk-full.jpg',
+      src: '/api/project-preview/content-desk.webp',
       alt: 'Content Desk public homepage',
       width: 1600,
       height: 1000,
@@ -104,7 +104,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     ],
     visual: {
       kind: 'screenshot',
-      src: '/image/github-profile-full.jpg',
+      src: '/api/project-preview/github-profile.webp',
       alt: 'GitHub Profile Preview showing pinned repositories',
       width: 1600,
       height: 1173,
@@ -125,7 +125,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     ],
     visual: {
       kind: 'screenshot',
-      src: '/image/my-reads-full.jpg',
+      src: '/api/project-preview/my-reads.webp',
       alt: 'My Reads bookshelf showing the Currently Reading and Want to Read shelves',
       width: 1600,
       height: 1200,
@@ -146,7 +146,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     ],
     visual: {
       kind: 'screenshot',
-      src: '/image/copy-paste-editor-full.jpg',
+      src: '/api/project-preview/copy-paste-editor.webp',
       alt: 'Copy and Paste Editor with formatted text and a pasted image',
       width: 960,
       height: 720,
