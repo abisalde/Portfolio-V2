@@ -19,9 +19,9 @@ export default async function preview(request, context) {
   if (!url) return new Response('Project not found', { status: 404 });
   const requestUrl = new URL(request.url);
   if (requestUrl.search) {
-    return new Response(null, {
-      status: 308,
-      headers: { Location: requestUrl.pathname },
+    return new Response('Preview URLs do not accept query parameters', {
+      status: 400,
+      headers: { 'Cache-Control': 'no-store' },
     });
   }
 
