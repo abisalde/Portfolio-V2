@@ -6,7 +6,10 @@ import { featuredProjects, indexEntries } from '../projects';
 const allLinks = [...featuredProjects, ...indexEntries].flatMap(
   (project) => project.links,
 );
-const PRIVATE_REPOSITORIES = ['github.com/abisalde/garama'];
+const PRIVATE_REPOSITORIES = [
+  'github.com/abisalde/garama',
+  'github.com/abisalde/content-desk',
+];
 
 describe('GIVEN the project data', () => {
   describe('WHEN listing every project link', () => {
